@@ -1,0 +1,24 @@
+version: '3.8'
+
+# Development configuration with hot-reload
+services:
+  backend:
+    build: ./backend
+    container_name: quran-backend-dev
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./data/quran_competition.db
+      - SECRET_KEY=dev-secret-key-not-for-production-use
+      - DEBUG=true
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:5174,http://localhost:3000,http://localhost:3001
+    volumes:
+      - ./backend:/app
+      - sqlite_data:/app/data
+      - uploads_data:/app/uploads
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+volumes:
+  sqlite_data:
+  uploads_data:

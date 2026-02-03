@@ -1,0 +1,100 @@
+.register-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.register-header {
+  padding: 20px 0;
+}
+
+.back-link {
+  color: var(--white);
+  font-size: 16px;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+
+.back-link:hover {
+  opacity: 1;
+  color: var(--white);
+}
+
+.register-main {
+  padding: 20px 0 60px;
+}
+
+.register-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.register-card h1 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.file-input {
+  padding: 12px;
+  background: var(--bg);
+  border: 2px dashed var(--bg-dark);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.file-input:hover {
+  border-color: var(--primary);
+}
+
+.file-name {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  font-size: 18px;
+}
+
+.spinner-small {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+}
+
+@media (max-width: 600px) {
+  .register-card {
+    margin: 0 10px;
+    padding: 24px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
