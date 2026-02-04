@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480  # 8 hours
     
     # CORS
-    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174,http://localhost:3000,http://localhost:3001"
+    CORS_ORIGINS: str = "http://localhost:5173,http://localhost:5174"
     
     # Email (Gmail SMTP)
     SMTP_HOST: str = "smtp.gmail.com"
@@ -31,13 +31,19 @@ class Settings(BaseSettings):
     SMTP_FROM_NAME: str = "Quran Competition"
     
     # Scoring defaults
-    TAJWEED_DEDUCTION: float = 0.5
-    ERROR_DEDUCTION: float = 2.0
+    TAJWEED_DEDUCTION: float = 2.0
+    ERROR_DEDUCTION: float = 5.0
     HESITATION_DEDUCTION: float = 1.0
     
     # File uploads
     UPLOAD_DIR: str = "./uploads"
     MAX_UPLOAD_SIZE: int = 5 * 1024 * 1024  # 5MB
+    
+    # Server configuration
+    PORT: int = 8000
+    HOST: str = "0.0.0.0"
+    WORKERS: int = 1
+    LOG_LEVEL: str = "info"
     
     class Config:
         env_file = ".env"
