@@ -1,6 +1,6 @@
 .register-page {
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  background: white;
 }
 
 .register-header {
@@ -27,20 +27,19 @@
   max-width: 600px;
   margin: 0 auto;
   background: var(--white);
-  border-radius: 16px;
   padding: 40px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
 }
 
 .register-card h1 {
-  text-align: center;
+  text-align: left;
   color: var(--primary);
   font-size: 2rem;
   margin-bottom: 8px;
 }
 
 .register-subtitle {
-  text-align: center;
+  text-align: left;
   color: var(--text-light);
   margin-bottom: 32px;
 }

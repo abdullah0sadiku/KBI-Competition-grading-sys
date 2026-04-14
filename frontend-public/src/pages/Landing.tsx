@@ -4,12 +4,42 @@ import { motion } from 'framer-motion';
 import { getCategories, Category } from '../api';
 import './Landing.css';
 
+const getCountdownTarget = () => {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), now.getMonth(), 15, 23, 59, 59, 999);
+  if (now.getDate() > 15) {
+    target = new Date(now.getFullYear(), now.getMonth() + 1, 15, 23, 59, 59, 999);
+  }
+  return target;
+};
+
 const Landing = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
     loadCategories();
+  }, []);
+
+  useEffect(() => {
+    const target = getCountdownTarget();
+    const tick = () => {
+      const now = new Date();
+      const diff = target.getTime() - now.getTime();
+      if (diff <= 0) {
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      setTimeLeft({ days, hours, minutes, seconds });
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
   }, []);
 
   const loadCategories = async () => {
@@ -32,8 +62,8 @@ const Landing = () => {
             <div className="nav-logo-section">
               <img src="KBI-Gjilan.png" alt="KBI Logo" className="logo-image" />
               <div className="nav-logo-text">
-                <span className="nav-logo-label">Quran Competition</span>
-                <p className="nav-logo-title">3rd Batch 2025</p>
+                <span className="nav-logo-label">Gara e Kuranit Fisnik</span>
+                <p className="nav-logo-title">Edicioni i 3të 2026</p>
               </div>
             </div>
             <div className="nav-links">
@@ -69,9 +99,9 @@ const Landing = () => {
               <h1 className="hero-title">
                 Gara e Kuranit Fisnik<br />
               </h1>
-              <p className="hero-subtitle">3rd Batch — 2025</p>
+              <p className="hero-subtitle">Edicioni i 3të — 2026</p>
               <p className="hero-description">
-                Përfshihuni në këtë përvojë të fjalës së Zotit të Shpëtë, duke u përfshirë në gjithë kategoritë e mundshme.
+                Nxitoni te merrni pjesë në garen per fjalen e Allahut.
               </p>
               <div className="hero-buttons">
                 <Link to="/register" className="btn btn-primary btn-lg">
@@ -99,7 +129,8 @@ const Landing = () => {
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
               >
-                <p className="section-label">Rreth Gjësës</p>
+                <p className="section-label">Rreth Garës</p>
+                <p className="section-label-small">Edicioni i dytë - Mars 2024</p>
                 <h2 className="section-title-left">
                   Një Përvojë e<br />
                   Fjalës së Zotit të Shpëtë
@@ -116,8 +147,21 @@ const Landing = () => {
               {/* Right - Image Grid */}
               <div className="about-images">
                 <div className="about-image-grid">
-                  <div className="about-image-item about-image-item-1"></div>
-                  <div className="about-image-item about-image-item-2"></div>
+                  <div className="about-image-item about-image-item-3">
+                    <img src="https://scontent.fprn3-1.fna.fbcdn.net/v/t39.30808-6/481306634_658478906537776_7158418628572643065_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=127cfc&_nc_ohc=tFf5kfeM8sgQ7kNvwEiVUCl&_nc_oc=AdnbMYh1kiLV2URhl8T0YsWIkPr91k0uIzpJKa0NZay9U1JK-5JTptU5aL9ekD8ZKWo&_nc_zt=23&_nc_ht=scontent.fprn3-1.fna&_nc_gid=Hcu6jZCDYn6BJpLJaC_P9A&oh=00_AfuyXR5F8xpa7ZL-hkLjSG_mvmeRHyFRb0-gyQ0g6FZ8Xw&oe=698A7121" alt="about image 4" />
+                  </div>
+                  <div className="about-image-item about-image-item-4">
+                    <img src="https://scontent.fprn3-1.fna.fbcdn.net/v/t39.30808-6/482087419_658479199871080_1340474460171527060_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=oh07-3AMZ7sQ7kNvwGgFJKQ&_nc_oc=AdnJzFUp0ajCShAugt4P7QsS-6uczVzQRBwQEZfKg9yXUkw9Xg0jyaWnXxvr-yPpxYw&_nc_zt=23&_nc_ht=scontent.fprn3-1.fna&_nc_gid=3r-OpZVardffO7MHGM-yhQ&oh=00_Afu0DfMYCNmVhPvBLQw24EHo9jgGDofyiM5f0H68oqjA2w&oe=698A4DA1" alt="About Image 2" />
+                  </div>
+                  <div className="about-image-item about-image-item-1">
+                    <img src="https://scontent.fprn3-1.fna.fbcdn.net/v/t39.30808-6/481941404_658479143204419_7909969309629476075_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Tj2UW0EWJVgQ7kNvwFbb6LC&_nc_oc=AdmpoeuQjKzPIrSi7Njq9b0sBBPWZmVEa5w-5fc0OrkP9GNUMDNV92KqRUkIQFc7BrM&_nc_zt=23&_nc_ht=scontent.fprn3-1.fna&_nc_gid=xL9woCV29GAfkhCCD9iY9Q&oh=00_AfsxAlrPrgM2vbOvsZci_FfKWfLyBWFRDcIcSYlqSclVfg&oe=698A5FF0" alt="About Image 1" />
+                  </div>
+                  <div className="about-image-item about-image-item-5">
+                    <img src="https://scontent.fprn3-1.fna.fbcdn.net/v/t39.30808-6/482083957_658478819871118_7429645311782323868_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=127cfc&_nc_ohc=aK4RlXOHv4oQ7kNvwHfWhzD&_nc_oc=AdmIaT0RWfMlyRa5Y2X6_mgDBmozMYTgG6mVl81lEZ_WyeoqOruDDmj5N9O_o0Utgj8&_nc_zt=23&_nc_ht=scontent.fprn3-1.fna&_nc_gid=4SL81gm81R8fQZ_QQQ-KFQ&oh=00_AfutmRROilwLSR0GX5sMNSE5G_FJn1tPOB8k_F5gWoYtbA&oe=698A7FDB" alt="about image 4" />
+                  </div>
+                  <div className="about-image-item about-image-item-2">
+                    <img src="https://scontent.fprn3-1.fna.fbcdn.net/v/t39.30808-6/481681062_658479153204418_6381366288543888388_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=R4dGqm-aLnoQ7kNvwG7xrtP&_nc_oc=AdmIFrph_IQ2ZUWhlVQTvP72rPz-hvyi4FjqZfDZoWFODBNywH66BvzDxSfcJmqAhEY&_nc_zt=23&_nc_ht=scontent.fprn3-1.fna&_nc_gid=TszVBSDzvg5jEDtjECl53A&oh=00_AfurrjAV8BoVVIjaEhT-5yvPPw6XwCpyeyJQouFgCww4zw&oe=698A6F71" alt="About Image 2" />
+                  </div>
                 </div>
                 <div className="about-image-decorative"></div>
               </div>
@@ -209,15 +253,15 @@ const Landing = () => {
               <div className="event-image-placeholder"></div>
               <div className="event-image-overlay">
                 <p className="event-overlay-label">Ruajeni Datën</p>
-                <h3 className="event-overlay-title">15-20 Mars, 2025</h3>
+                <h3 className="event-overlay-title">15-20 Mars, 2026</h3>
               </div>
             </div>
             
             {/* Right - Details */}
             <div className="event-details-content">
-              <p className="section-label">Informacione të Rrezikshme</p>
+              <p className="section-label">Informohuni Për</p>
               <h2 className="section-title-left">
-                Programi &<br />Detalet
+                Programin dhe Detajet
               </h2>
               
               <div className="event-info-list">
@@ -232,7 +276,7 @@ const Landing = () => {
                   </div>
                   <div>
                     <h4 className="event-info-title">Data</h4>
-                    <p className="event-info-text">15 - 20 Mars, 2025</p>
+                    <p className="event-info-text">15 - 20 Mars, 2026</p>
                   </div>
                 </div>
                 
@@ -245,7 +289,7 @@ const Landing = () => {
                   </div>
                   <div>
                     <h4 className="event-info-title">Vendndodhja</h4>
-                    <p className="event-info-text">Islamic Community Center, Gjilan</p>
+                    <p className="event-info-text">Xhamia e Madhe , Gjilan</p>
                   </div>
                 </div>
                 
@@ -258,7 +302,7 @@ const Landing = () => {
                   </div>
                   <div>
                     <h4 className="event-info-title">Ora</h4>
-                    <p className="event-info-text">9:00 - 18:00 Ditën e Plotë</p>
+                    <p className="event-info-text">12:00 - 19:00 Ditën e Plotë</p>
                   </div>
                 </div>
               </div>
@@ -270,41 +314,7 @@ const Landing = () => {
           </div>
         </section>
 
-        {/* Countdown Section */}
-        <section className="countdown-section">
-          <div className="countdown-decorative"></div>
-          <div className="container">
-            <div className="countdown-content">
-              <p className="section-label">Ora e Mbetur</p>
-              <h2 className="countdown-title">
-                Regjistrimi Mbyllet Në
-              </h2>
-              
-              <div className="countdown-grid">
-                <div className="countdown-item">
-                  <div className="countdown-value">47</div>
-                  <div className="countdown-label">Ditë</div>
-                </div>
-                <div className="countdown-item">
-                  <div className="countdown-value">12</div>
-                      <div className="countdown-label">Orë</div>
-                </div>
-                <div className="countdown-item">
-                  <div className="countdown-value">34</div>
-                  <div className="countdown-label">Minuta</div>
-                </div>
-                <div className="countdown-item">
-                  <div className="countdown-value">56</div>
-                  <div className="countdown-label">Sekonda</div>
-                </div>
-              </div>
-              
-              <Link to="/register" className="btn btn-outline-light">
-                Regjistrohuni Përpara Se Të Mbyllet
-              </Link>
-            </div>
-          </div>
-        </section>
+       
 
         {/* Scoring Criteria Section */}
         <section className="criteria">
@@ -343,27 +353,39 @@ const Landing = () => {
           </div>
         </section>
 
-        {/* Registration Section */}
-        <section id="registration" className="registration-section">
-          <div className="registration-image-corner"></div>
+         {/* Countdown Section */}
+         <section className="countdown-section">
+          <div className="countdown-decorative"></div>
           <div className="container">
-            <div className="registration-content">
-              <p className="section-label">Pjesëmarrni Në</p>
-              <h2 className="section-title-left">
-                Regjistrohuni Tani
+            <div className="countdown-content">
+              <p className="section-label">Ora e Mbetur</p>
+              <h2 className="countdown-title">
+                Regjistrimi Mbyllet Në
               </h2>
-              <p className="registration-description">
-                Përfshihuni në këtë përvojë të fjalës së Zotit të Shpëtë, duke u përfshirë në gjithë kategoritë e mundshme.
-                and categories. Datë e mbylljes: 28 Prill, 2025.
-              </p>
               
-              <Link to="/register" className="btn btn-primary btn-lg">
-                Shkoje Te Formularin e Regjistrimit
-                <span className="btn-arrow">→</span>
-              </Link>
+              <div className="countdown-grid">
+                <div className="countdown-item">
+                  <div className="countdown-value">{String(timeLeft.days).padStart(2, '0')}</div>
+                  <div className="countdown-label">Ditë</div>
+                </div>
+                <div className="countdown-item">
+                  <div className="countdown-value">{String(timeLeft.hours).padStart(2, '0')}</div>
+                  <div className="countdown-label">Orë</div>
+                </div>
+                <div className="countdown-item">
+                  <div className="countdown-value">{String(timeLeft.minutes).padStart(2, '0')}</div>
+                  <div className="countdown-label">Minuta</div>
+                </div>
+                <div className="countdown-item">
+                  <div className="countdown-value">{String(timeLeft.seconds).padStart(2, '0')}</div>
+                  <div className="countdown-label">Sekonda</div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
+        
 
         {/* Rules Section */}
         <section className="rules-section">
@@ -407,24 +429,23 @@ const Landing = () => {
           </div>
         </section>
 
-        {/* Newsletter Section */}
-        <section className="newsletter-section">
+        {/* Registration Section */}
+        <section id="registration" className="registration-section">
           <div className="container">
-            <div className="newsletter-content">
-              <p className="newsletter-label">Merrni Njoftimet Në Email</p>
-              <h2 className="newsletter-title">
-                Regjistrohuni Në Newsletter-in Tonë
+            <div className="registration-content">
+              <p className="section-label">Pjesëmarrni Në</p>
+              <h2 className="section-title-left">
+                Regjistrohuni Tani
               </h2>
-              <div className="newsletter-form">
-                <input 
-                  type="email" 
-                  placeholder="Jepni Email-in Tuaj"
-                  className="newsletter-input"
-                />
-                <button type="button" className="btn btn-primary">
-                  Regjistrohuni
-                </button>
-              </div>
+              <p className="registration-description">
+                Përfshihuni në këtë përvojë të fjalës së Zotit të Shpëtë, duke u përfshirë në gjithë kategoritë e mundshme.
+                Datë e mbylljes: 15 shkurt, 2026.
+              </p>
+              
+              <Link to="/register" className="btn btn-primary btn-lg">
+                Shkoje Te Formularin e Regjistrimit
+                <span className="btn-arrow">→</span>
+              </Link>
             </div>
           </div>
         </section>

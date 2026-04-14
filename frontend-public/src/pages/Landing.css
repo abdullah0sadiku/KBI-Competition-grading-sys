@@ -314,6 +314,15 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.about-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .about-image-item-2 {
@@ -693,33 +702,31 @@
   color: #C4A052;
 }
 
-/* Registration Section */
+/* Registration Section - centered, gold (same as former newsletter) */
 .registration-section {
   position: relative;
-  padding: 128px 0;
-  background: #FFFFFF;
+  padding: 80px 0;
+  background: #C4A052;
   overflow: hidden;
 }
 
-.registration-image-corner {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 320px;
-  height: 384px;
-  background: rgba(0, 0, 0, 0.05);
-  display: none;
+.registration-content {
+  max-width: 768px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.registration-content {
-  max-width: 512px;
-  margin-left: auto;
-  margin-right: 96px;
-  text-align: left;
+.registration-section .section-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.registration-section .section-title-left {
+  color: #FAFAF9;
+  text-align: center;
 }
 
 .registration-description {
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 32px;
   line-height: 1.7;
 }
@@ -781,60 +788,6 @@
   font-size: 1rem;
   font-weight: 300;
   letter-spacing: 0.01em;
-}
-
-/* Newsletter Section */
-.newsletter-section {
-  padding: 80px 0;
-  background: #C4A052;
-}
-
-.newsletter-content {
-  max-width: 768px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.newsletter-label {
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 11px;
-  margin-bottom: 16px;
-  display: block;
-}
-
-.newsletter-title {
-  font-size: 2rem;
-  font-weight: 300;
-  color: #FAFAF9;
-  margin-bottom: 32px;
-  letter-spacing: -0.02em;
-}
-
-.newsletter-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 512px;
-  margin: 0 auto;
-}
-
-.newsletter-input {
-  flex: 1;
-  padding: 16px 24px;
-  font-size: 0.875rem;
-  border: none;
-  background: #FAFAF9;
-  color: #1A3A32;
-}
-
-.newsletter-input:focus {
-  outline: none;
-}
-
-.newsletter-input::placeholder {
-  color: rgba(0, 0, 0, 0.4);
 }
 
 /* Footer */
@@ -962,10 +915,6 @@
   .hero-buttons {
     flex-direction: row;
   }
-  
-  .newsletter-form {
-    flex-direction: row;
-  }
 }
 
 @media (min-width: 768px) {
@@ -1001,9 +950,6 @@
     font-size: 4.5rem;
   }
   
-  .registration-image-corner {
-    display: block;
-  }
   
   .footer-grid {
     grid-template-columns: 2fr 1fr 1fr;
@@ -1063,7 +1009,4 @@
     min-height: 400px;
   }
   
-  .registration-content {
-    margin-right: 0;
-  }
 }
